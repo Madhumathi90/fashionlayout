@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fashion Buynow Page</title>
+</head>
+<style>
+     * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #000;
+  font-size: 16px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+    /* ---------- MAIN PRODUCT SECTION ---------- */
+    .product-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .product-image {
+      flex: 1;
+      background: #eee;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      flex: 1;
+      padding: 60px;
+    }
+
+    .product-info h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .price {
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 50px;
+    }
+
+    /* ---------- SIZE ---------- */
+    .size-section h3 {
+      margin-bottom: 15px;
+    }
+
+    .sizes {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      padding: 14px 22px;
+      border: 1px solid #000;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 12px;
+      font-size: 18px;
+    }
+
+    .size-btn.active {
+      background: #000;
+      color: #fff;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .buttons {
+      margin-top: 60px;
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .cart-btn {
+      padding: 18px 40px;
+      border: 1px solid #000;
+      background: #fff;
+      border-radius: 16px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .buy-btn {
+      padding: 18px 60px;
+      border: none;
+      background: #ff6f61;
+      color: #fff;
+      border-radius: 16px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* ---------- DETAILS ---------- */
+    .details {
+      padding: 60px;
+    }
+
+    .details h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .details p {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 50px;
+      line-height: 1.6;
+    }
+
+    /* ---------- REVIEWS ---------- */
+    .review {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      background: #ddd;
+      border-radius: 50%;
+    }
+
+    .review h4 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .review p {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .stars {
+      color: gold;
+      font-size: 22px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .product-container {
+        flex-direction: column;
+      }
+
+      .product-info {
+        padding: 30px;
+      }
+
+      .details {
+        padding: 30px;
+      }
+    }
+   /*================ FOOTER ================= */
+footer{
+  background: #2f2f2f;
+  color: #ccc;
+  padding: 60px 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footer-col h3 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.footer-col p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.footer-col ul li:hover {
+  color: #fff;
+}
+
+/* ================= SOCIAL ICONS ================= */
+.social-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-icons span {
+  width: 35px;
+  height: 35px;
+  background: #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.social-icons span:hover {
+  background: #ff6f61;
+  color: white;
+}
+</style>
+ <body>
+    <!-- Header-->
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">Fashion World</div>
+
+  <nav class="nav-links">
+    <a href="fashhome.html">Home</a>
+    <a href="fashcatall.html">Categories</a>
+    <a href="fashabout.html">About Us</a>
+    <a href="fashcontact.html">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <span class="icon">🛒</span>
+    <span class="icon">👤</span>
+    <button class="login-btn" onclick="openPage('fashlogin.html')">Login</button>
+  </div>
+</header>
+<!-- PRODUCT -->
+  <div class="product-container">
+    <div class="product-image">
+      <img src="cimg1.jpg" alt="T-Shirt">
+    </div>
+
+    <div class="product-info">
+      <h1>T- Shirt</h1>
+      <p class="subtitle">Cotton Cloths for Summer</p>
+      <p class="price">$250</p>
+
+      <div class="size-section">
+        <h3>Size</h3>
+        <div class="sizes">
+          <button class="size-btn">S</button>
+          <button class="size-btn">M</button>
+          <button class="size-btn">L</button>
+          <button class="size-btn">XL</button>
+          <button class="size-btn">XXL</button>
+          </div>
+      </div>
+
+      <div class="buttons">
+        <button class="cart-btn">🛒 Add to Cart</button>
+        <button class="buy-btn" onclick="openPage('fashchkout.html')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAILS -->
+  <div class="details">
+    <h2>Product Details</h2>
+    <p>
+      The Dress was made by soft cotton cloth. The color was purple.
+      Quantity was one.
+    </p>
+
+    <h2>Review</h2>
+    <div class="review">
+      <div class="avatar"></div>
+      <div>
+        <h4>Maheshwari</h4>
+        <p>This dress was totally awesome. It was received perfectly.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="review">
+      <div class="avatar"></div>
+      <div>
+        <h4>Maheshwari</h4>
+        <p>This dress was totally awesome. It was received perfectly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>LUXE.</h3>
+      <p>
+        Premium fashion for the modern connoisseur.
+        Elevate your style with our curated collections.
+      </p>
+      <div class="social-icons">
+        <span>f</span>
+        <span>📷</span>
+        <span>🐦</span>
+        <span>in</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li>Women</li>
+        <li>Men</li>
+        <li>Accessories</li>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help</h3>
+      <ul>
+        <li>Customer Service</li>
+        <li>My Account</li>
+        <li>Find a Store</li>
+        <li>Shipping & Returns</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li>Our Story</li>
+        <li>Careers</li>
+        <li>Corporate Responsibility</li>
+        <li>Press</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+    <script>
+        function openPage(Page){
+            window.location.href=Page;
+        }
+    </script>
+    <script>
+    const sizeButtons = document.querySelectorAll(".size-btn");
+
+    sizeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        sizeButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+  </script>
+</html>

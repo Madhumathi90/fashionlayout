@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Contact</title>
+</head>
+<style>
+     * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #000;
+  font-size: 16px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+/* contact */
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .contact-wrapper {
+      max-width: 900px;
+      margin: auto;
+      border: 2px solid #999;
+      border-radius: 40px;
+      padding: 40px 50px;
+    }
+
+    .contact-header h2 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .contact-header h2 span {
+      color: #2f66f3;
+    }
+
+    .contact-header p {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .form-group {
+      margin-top: 40px;
+    }
+
+    .form-group label {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid #333;
+      padding: 8px 5px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      height: 60px;
+    }
+
+    .checkbox-group {
+      margin: 40px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: #2f66f3;
+      color: #000;
+      border: none;
+      padding: 18px;
+      font-size: 22px;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+    
+      /*================ FOOTER ================= */
+footer{
+  background: #2f2f2f;
+  color: #ccc;
+  padding: 60px 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footer-col h3 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.footer-col p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.footer-col ul li:hover {
+  color: #fff;
+}
+
+/* ================= SOCIAL ICONS ================= */
+.social-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-icons span {
+  width: 35px;
+  height: 35px;
+  background: #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.social-icons span:hover {
+  background: #ff6f61;
+  color: white;
+}
+</style>
+<body>
+     <!-- Header-->
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">Fashion World</div>
+
+  <nav class="nav-links">
+    <a href="fashhome.html">Home</a>
+    <a href="fashcatall.html">Categories</a>
+    <a href="fashabout.html">About Us</a>
+    <a href="fashcontact.html">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <span class="icon">🛒</span>
+    <span class="icon">👤</span>
+    <button class="login-btn" onclick="openPage('fashlogin.html')">Login</button>
+  </div>
+</header>
+<!--Contact-->
+<h1>Contact Us</h1>
+
+  <div class="contact-wrapper">
+    <div class="contact-header">
+      <h2>Contact <span>Us</span></h2>
+      <p>Let’s get in touch!</p>
+    </div>
+
+    <form id="contactForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" required />
+      </div>
+
+      <div class="form-group">
+        <label>Contact</label>
+        <textarea id="message"></textarea>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="newsletter" />
+        <label for="newsletter">I would like to receive newsletter</label>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </div>
+  <!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>LUXE.</h3>
+      <p>
+        Premium fashion for the modern connoisseur.
+        Elevate your style with our curated collections.
+      </p>
+      <div class="social-icons">
+        <span>f</span>
+        <span>📷</span>
+        <span>🐦</span>
+        <span>in</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li>Women</li>
+        <li>Men</li>
+        <li>Accessories</li>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help</h3>
+      <ul>
+        <li>Customer Service</li>
+        <li>My Account</li>
+        <li>Find a Store</li>
+        <li>Shipping & Returns</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li>Our Story</li>
+        <li>Careers</li>
+        <li>Corporate Responsibility</li>
+        <li>Press</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (!name || !email) {
+        alert("Please fill all required fields");
+        return;
+      }
+
+      alert("Form submitted successfully!");
+      this.reset();
+    });
+  </script>
+</html>

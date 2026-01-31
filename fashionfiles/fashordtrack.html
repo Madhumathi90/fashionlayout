@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Order Tracking</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #000;
+  font-size: 16px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+/* Order Tracking */
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* ===== Cards ===== */
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* ===== Estimated Delivery ===== */
+    .delivery {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .delivery h3 {
+      margin-bottom: 10px;
+    }
+
+    .delivery-date {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .truck {
+      font-size: 40px;
+      color: #ff6b5c;
+    }
+
+    /* ===== Progress Bar ===== */
+    .status-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    .progress-bar {
+      width: 70%;
+      height: 100%;
+      background: #ff6b5c;
+      border-radius: 10px;
+    }
+
+    /* ===== Timeline ===== */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .step {
+      display: flex;
+      gap: 15px;
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: #e5e7eb;
+      color: #6b7280;
+      flex-shrink: 0;
+    }
+
+    .active {
+      background: #ff6b5c;
+      color: white;
+    }
+
+    .step h4 {
+      margin: 0 0 5px;
+    }
+
+    .step p {
+      margin: 0;
+      color: #6b7280;
+    }
+
+    /* ===== Help Section ===== */
+    .help {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .help button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid #111827;
+      background: white;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      .delivery {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .delivery-date {
+        font-size: 22px;
+      }
+
+      .help {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .help button {
+        width: 100%;
+      }
+    }
+
+      /*================ FOOTER ================= */
+footer{
+  background: #2f2f2f;
+  color: #ccc;
+  padding: 60px 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footer-col h3 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.footer-col p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.footer-col ul li:hover {
+  color: #fff;
+}
+
+/* ================= SOCIAL ICONS ================= */
+.social-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-icons span {
+  width: 35px;
+  height: 35px;
+  background: #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.social-icons span:hover {
+  background: #ff6f61;
+  color: white;
+}
+</style>
+<body>
+     <!-- Header-->
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">Fashion World</div>
+
+  <nav class="nav-links">
+    <a href="fashhome.html">Home</a>
+    <a href="fashcatall.html">Categories</a>
+    <a href="fashabout.html">About Us</a>
+    <a href="fashcontact.html">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <span class="icon">🛒</span>
+    <span class="icon">👤</span>
+    <button class="login-btn" onclick="openPage('fashlogin.html')">Login</button>
+  </div>
+</header>
+<!-- Order Tracking-->
+  <div class="container">
+    <h1>Order Tracking</h1>
+
+    <!-- Estimated Delivery -->
+    <div class="card">
+      <h3>Estimated Delivery</h3>
+      <div class="delivery">
+        <div>
+          <p>Your order is expected to arrive by</p>
+          <div class="delivery-date">Thursday, July 4, 2024</div>
+        </div>
+        <div class="truck">🚚</div>
+      </div>
+    </div>
+
+    <!-- Order Status -->
+    <div class="card">
+      <div class="status-header">
+        <span>Order Status</span>
+        <span>70% Complete</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="step">
+          <div class="icon active">🛒</div>
+          <div>
+            <h4>Order Placed</h4>
+            <p>We received your order on June 25, 2024.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="icon active">⚙️</div>
+          <div>
+            <h4>Processing</h4>
+            <p>Your order is being prepared for shipment.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="icon">📦</div>
+          <div>
+            <h4>Shipped</h4>
+            <p>Your package has left the warehouse.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="icon">🚚</div>
+          <div>
+            <h4>Out for Delivery</h4>
+            <p>Your package is on the way to your address.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="icon">✔</div>
+          <div>
+            <h4>Delivered</h4>
+            <p>Your package has been delivered.</p>
+          </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Help Section -->
+    <div class="card help">
+      <div>
+        <h3>Need Help?</h3>
+        <p>If you have any questions about your order, our support team is here to help.</p>
+      </div>
+      <button onclick="openPage('fashcontact.html')">🎧 Contact Support</button>
+    </div>
+  </div>
+
+   <!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>LUXE.</h3>
+      <p>
+        Premium fashion for the modern connoisseur.
+        Elevate your style with our curated collections.
+      </p>
+      <div class="social-icons">
+        <span>f</span>
+        <span>📷</span>
+        <span>🐦</span>
+        <span>in</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li>Women</li>
+        <li>Men</li>
+        <li>Accessories</li>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help</h3>
+      <ul>
+        <li>Customer Service</li>
+        <li>My Account</li>
+        <li>Find a Store</li>
+        <li>Shipping & Returns</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li>Our Story</li>
+        <li>Careers</li>
+        <li>Corporate Responsibility</li>
+        <li>Press</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+
+<script>
+  function openPage(Page){
+    window.location.href=Page;
+  }
+</script>
+</html>

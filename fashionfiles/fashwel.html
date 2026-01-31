@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Welcome</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #000;
+  font-size: 16px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+ /* Welcome */   
+/* Modal */
+.modal {
+  background: #fff;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 8px;
+  padding: 30px 25px;
+  position: relative;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Headings */
+.modal h1 {
+  font-size: 40px;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.modal h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 35px;
+}
+
+/* Sub text */
+.sub-text {
+  text-align: center;
+  color: #666;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+/* Input box */
+.input-box {
+  display: flex;
+  align-items: center;
+  background: #f3f3f3;
+  border-radius: 12px;
+  padding: 14px;
+  gap: 12px;
+}
+
+.input-box span {
+  font-size: 16px;
+  color: #333;
+}
+
+.input-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+  flex: 1;
+}
+
+/* Use Email */
+.use-email {
+  text-align: right;
+  margin: 16px 0 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Footer text */
+.footer {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.footer a {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .modal h1 {
+    font-size: 32px;
+  }
+
+  .modal h2 {
+    font-size: 18px;
+  }
+
+  .sub-text {
+    font-size: 16px;
+  }
+}
+
+      /*================ FOOTER ================= */
+footer{
+  background: #2f2f2f;
+  color: #ccc;
+  padding: 60px 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footer-col h3 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.footer-col p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.footer-col ul li:hover {
+  color: #fff;
+}
+
+/* ================= SOCIAL ICONS ================= */
+.social-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-icons span {
+  width: 35px;
+  height: 35px;
+  background: #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.social-icons span:hover {
+  background: #ff6f61;
+  color: white;
+}
+</style>
+<body>
+     <!-- Header-->
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">Fashion World</div>
+
+  <nav class="nav-links">
+    <a href="fashhome.html">Home</a>
+    <a href="fashcatall.html">Categories</a>
+    <a href="fashabout.html">About Us</a>
+    <a href="fashcontact.html">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <span class="icon">🛒</span>
+    <span class="icon">👤</span>
+    <button class="login-btn" onclick="openPage('fashlogin.html')">Login</button>
+  </div>
+</header>
+    <!-- Fashion Welcome-->
+    <div class="modal">
+  <div class="close-btn" onclick="closeModal()">✕</div>
+
+  <h1>Welcome to</h1>
+  <h2>Luxury Fashion World</h2>
+
+  <div class="sub-text">Please Enter Your Mobile Number</div>
+
+  <div class="input-box">
+    <span>📞</span>
+    <span>+91 |</span>
+    <input type="tel" placeholder="Mobile number" maxlength="10">
+  </div>
+
+  <div class="use-email">Use E-Mail</div>
+<div class="footer">
+    This site is protected by reCAPTCHA and the Google
+    <a href="#">Privacy Policy</a> and
+    <a href="#">Terms of Service</a> apply. On Clicking Continue,
+  </div>
+</div>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>LUXE.</h3>
+      <p>
+        Premium fashion for the modern connoisseur.
+        Elevate your style with our curated collections.
+      </p>
+      <div class="social-icons">
+        <span>f</span>
+        <span>📷</span>
+        <span>🐦</span>
+        <span>in</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li>Women</li>
+        <li>Men</li>
+        <li>Accessories</li>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help</h3>
+      <ul>
+        <li>Customer Service</li>
+        <li>My Account</li>
+        <li>Find a Store</li>
+        <li>Shipping & Returns</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li>Our Story</li>
+        <li>Careers</li>
+        <li>Corporate Responsibility</li>
+        <li>Press</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+<script>
+function closeModal() {
+  document.querySelector(".modal").style.display = "none";
+}
+</script>
+
+</html>

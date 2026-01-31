@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fashion login</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f8f3ef;
+}
+
+/* Overlay */
+.modal-overlay {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Modal */
+.modal {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+/* Close */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Heading */
+.modal h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Inputs */
+.modal input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 30px;
+  border: 1.5px solid gray;
+  outline: none;
+  font-size: 15px;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.login-btn {
+  background: gray;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.forgot {
+  font-size: 14px;
+  color: #555;
+  text-decoration: none;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  margin: 25px 0 15px;
+  position: relative;
+}
+
+.divider span {
+  background: #fff;
+  padding: 0 10px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  width: 35%;
+  background: gray;
+  position: absolute;
+  top: 50%;
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+/* Social Icons */
+.social-login {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  color: #fff;
+}
+
+.google { background: #db4437; }
+.facebook { background: #3b5998; }
+.instagram { background: #e1306c; }
+.twitter { background: #1da1f2; }
+
+/* Signup text */
+.signup-text {
+  text-align: center;
+  font-size: 14px;
+}
+
+.signup-text a {
+  color: gray;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .login-btn {
+    width: 100%;
+  }
+
+  .forgot {
+    text-align: center;
+  }
+}
+
+</style>
+<body>
+
+<div class="modal-overlay">
+  <div class="modal">
+
+    <span class="close-btn" onclick="closeModal()">×</span>
+
+    <h2>Register Free !</h2>
+
+    <input type="email" placeholder="Enter your e-mail">
+    <input type="password" placeholder="Password">
+
+    <div class="actions">
+      <button class="login-btn" onclick="openPage('fashhome.html')">Login</button>
+      <a href="#" class="forgot">Forget your password?</a>
+    </div>
+
+    <div class="divider">
+      <span>Sign Up Using</span>
+    </div>
+
+    <div class="social-login">
+      <div class="icon google">G</div>
+      <div class="icon facebook">f</div>
+      <div class="icon instagram">📷</div>
+      <div class="icon twitter">🐦</div>
+    </div>
+
+    <p class="signup-text">
+      Don’t have an account ?
+      <a href="#">Create New Account</a>
+    </p>
+  </div>
+</div>
+
+
+<script>
+    function closeModal() {
+  document.querySelector(".modal-overlay").style.display = "none";
+}
+</script>
+<script>
+
+    function openPage(Page){
+        window.location.href=Page;
+        alert("Login Successfull");
+  }
+</script>
+</script>
+</body>
+</html>

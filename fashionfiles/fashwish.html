@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Wishlist</title>
+</head>
+<style>
+     * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #000;
+  font-size: 16px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.login-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+/* wish list */
+
+
+/* Headings */
+h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+/* Layout */
+.cart-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+/* Cart Item */
+.cart-item {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.cart-item img {
+  width: 200px;
+  border-radius: 6px;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.item-sub {
+  color: #6b7280;
+  margin: 6px 0;
+}
+
+.item-price {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Quantity */
+.qty-box {
+  display: inline-flex;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.qty-box button {
+  padding: 6px 12px;
+  border: none;
+  background: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.qty-box span {
+  padding: 6px 14px;
+  border-left: 1px solid #d1d5db;
+  border-right: 1px solid #d1d5db;
+}
+
+/* Delete */
+.delete-btn {
+  color: red;
+  font-size: 18px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+/* Price Box */
+.price-box {
+  border-left: 1px solid #e5e7eb;
+  padding-left: 30px;
+}
+
+.price-box h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.total {
+  font-weight: bold;
+  font-size: 22px;
+  border-top: 1px solid #d1d5db;
+  padding-top: 15px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cart-container {
+    grid-template-columns: 1fr;
+  }
+
+  .price-box {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 30px;
+  }
+
+  .cart-item {
+    flex-direction: column;
+  }
+
+  .cart-item img {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+}
+      /*================ FOOTER ================= */
+footer{
+  background: #2f2f2f;
+  color: #ccc;
+  padding: 60px 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footer-col h3 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.footer-col p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.footer-col ul li:hover {
+  color: #fff;
+}
+
+/* ================= SOCIAL ICONS ================= */
+.social-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.social-icons span {
+  width: 35px;
+  height: 35px;
+  background: #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.social-icons span:hover {
+  background: #ff6f61;
+  color: white;
+}
+</style>
+<body>
+    <!-- Header-->
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">Fashion World</div>
+
+  <nav class="nav-links">
+    <a href="fashhome.html">Home</a>
+    <a href="fashcatall.html">Categories</a>
+    <a href="fashabout.html">About Us</a>
+    <a href="fashcontact.html">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <span class="icon">🛒</span>
+    <span class="icon">👤</span>
+    <button class="login-btn" onclick="openPage('fashlogin.html')">Login</button>
+  </div>
+</header>
+<!--wishlist-->
+<h1>Shopping Cart</h1>
+<h2>Your Cart</h2>
+
+<div class="cart-container">
+
+  <!-- LEFT CART -->
+  <div>
+    <!-- Item 1 -->
+    <div class="cart-item">
+      <img src="of2.jpg" alt="product 1">
+      <div class="item-details">
+        <div class="item-title">Gown</div>
+        <div class="item-sub">Brown</div>
+        <div class="item-price">$199.98</div>
+
+        <div class="qty-box">
+          <button onclick="updateQty(-1)">−</button>
+          <span id="qty">1</span>
+          <button onclick="updateQty(1)">+</button>
+        </div>
+
+        <span class="delete-btn">🗑</span>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="cart-item">
+      <img src="of1.jpg" alt="product 2">
+      <div class="item-details">
+        <div class="item-title">T-shirt & Jeans</div>
+        <div class="item-sub">White & Blue</div>
+        <div class="item-price">$249.00</div>
+
+        <div class="qty-box">
+          <button onclick="updateQty(-1)">−</button>
+          <span id="qty1">1</span>
+          <button onclick="updateQty(1)">+</button>
+        </div>
+
+        <span class="delete-btn">🗑</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PRICE -->
+  <div class="price-box">
+    <h3>Price Breakdown</h3>
+
+    <div class="price-row">
+      <span>Subtotal</span>
+      <span>$628.95</span>
+    </div>
+
+    <div class="price-row">
+      <span>Tax (8%)</span>
+      <span>$50.32</span>
+    </div>
+
+    <div class="price-row">
+      <span>Shipping</span>
+      <span>$15.00</span>
+    </div>
+
+    <div class="price-row total">
+      <span>Total</span>
+      <span>$694.27</span>
+    </div>
+  </div>
+
+</div>
+
+   <!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>LUXE.</h3>
+      <p>
+        Premium fashion for the modern connoisseur.
+        Elevate your style with our curated collections.
+      </p>
+      <div class="social-icons">
+        <span>f</span>
+        <span>📷</span>
+        <span>🐦</span>
+        <span>in</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <ul>
+        <li>Women</li>
+        <li>Men</li>
+        <li>Accessories</li>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Help</h3>
+      <ul>
+        <li>Customer Service</li>
+        <li>My Account</li>
+        <li>Find a Store</li>
+        <li>Shipping & Returns</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>About</h3>
+      <ul>
+        <li>Our Story</li>
+        <li>Careers</li>
+        <li>Corporate Responsibility</li>
+        <li>Press</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+
+<script>
+  function openPage(Page){
+    window.location.href=Page;
+  }
+</script>
+
+<script>
+let qty = 1;
+function updateQty(val) {
+  qty += val;
+  if (qty < 1) qty = 1;
+  document.getElementById("qty").innerText = qty;
+}
+</script>
+<script>
+let qty1 = 1;
+function updateQty(val) {
+  qty1 += val;
+  if (qty1 < 1) qty1 = 1;
+  document.getElementById("qty1").innerText = qty1;
+}
+</script>
+</html>
